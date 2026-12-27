@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frictionless Lab — Demo store</title>
+  <link rel="stylesheet" href="/styles.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <a class="brand" href="/" aria-label="Frictionless Lab home"><span class="mark" aria-hidden="true">≋</span> frictionless<span class="mint">.</span><span class="lab">LAB</span></a>
+    <a class="cart-link" href="#cart">Cart <span id="cart-count">0</span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="hero">
+      <p class="eyebrow">DEMO STOREFRONT</p>
+      <h1>Tools for a better workspace.</h1>
+      <p>A self-contained sandbox for automated quality engineering.</p>
+    </div>
+    <div class="layout">
+      <section class="catalog" aria-labelledby="catalog-heading">
+        <div class="section-head"><h2 id="catalog-heading">Products</h2><p id="product-count" role="status">Loading products…</p></div>
+        <label for="search">Search products</label>
+        <input id="search" type="search" placeholder="Try keyboard or connectivity" autocomplete="off">
+        <div id="product-list" class="product-list"></div>
+        <p id="catalog-error" role="alert"></p>
+      </section>
+      <section id="cart" class="cart-panel" aria-labelledby="cart-heading">
+        <h2 id="cart-heading">Your cart</h2>
+        <p id="cart-empty">Your cart is empty.</p>
+        <ul id="cart-items" aria-label="Cart items"></ul>
+        <div class="total"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+        <div id="checkout" hidden>
+          <h3>Demo checkout</h3>
+          <form id="checkout-form">
+            <label for="name">Full name</label>
+            <input id="name" name="name" autocomplete="name" maxlength="100" required>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <p class="notice">Use fictional details. No actual payment, delivery or email.</p>
+            <button class="primary" type="submit" id="submit-order">Place demo order</button>
+          </form>
+        </div>
+        <p id="order-error" role="alert"></p>
+        <div id="confirmation" role="status" aria-live="polite" tabindex="-1"></div>
+      </section>
+    </div>
+    <p class="sr-only" role="status" id="cart-status"></p>
+  </main>
+  <footer>Frictionless AI · Quality engineering sandbox · No real transactions.</footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "executed": 49,
+  "passed": 49,
+  "failed": 0,
+  "flaky": 0,
+  "durationSeconds": 11.7,
+  "projects": {
+    "api": {
+      "pass": 15,
+      "fail": 0
+    },
+    "chromium": {
+      "pass": 10,
+      "fail": 0
+    },
+    "firefox": {
+      "pass": 10,
+      "fail": 0
+    },
+    "mobile": {
+      "pass": 10,
+      "fail": 0
+    },
+    "accessibility": {
+      "pass": 4,
+      "fail": 0
+    }
+  },
+  "notVerified": [
+    "webkit",
+    "GitHub Actions external execution"
+  ]
+}

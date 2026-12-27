@@ -1,0 +1,28 @@
+{
+  "name": "frictionless-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent quality engineering portfolio: Playwright + TypeScript with a self-contained demo store.",
+  "scripts": {
+    "demo": "node demo/server.mjs",
+    "test": "playwright test",
+    "test:e2e": "playwright test --project=chromium --project=mobile",
+    "test:api": "playwright test --project=api",
+    "test:a11y": "playwright test --project=accessibility",
+    "test:cross-browser": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --project=chromium --headed",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report",
+    "report:summary": "node scripts/summarize.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22.0.0",
+    "typescript": "5.9.3"
+  }
+}

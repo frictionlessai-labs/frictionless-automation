@@ -1,0 +1,37 @@
+name: Quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps
+      - run: npm test
+      - name: Save test summary
+        if: always()
+        run: |
+          if [ -f artifacts/results.json ]; then
+            npm run --silent report:summary >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frictionless-test-reports
+          path: |
+            playwright-report/
+            artifacts/
+            test-results/
+          retention-days: 14
